@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://hubcaptureapp.com.br/</loc><lastmod>2026-11-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://hubcaptureapp.com.br/</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://hubcaptureapp.com.br/img/posicao-maos-gravacao-pov.jpg</image:loc></image:image><image:image><image:loc>https://hubcaptureapp.com.br/img/suporte-bone-celular-gravacao.jpg</image:loc></image:image></url>
+<url><loc>https://hubcaptureapp.com.br/hub-capture-app/</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://hubcaptureapp.com.br/tutoriais/</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://hubcaptureapp.com.br/img/posicao-maos-gravacao-pov.jpg</image:loc></image:image><image:image><image:loc>https://hubcaptureapp.com.br/img/suporte-bone-celular-gravacao.jpg</image:loc></image:image></url>
+<url><loc>https://hubcaptureapp.com.br/como-usar-hub-capture/</loc><lastmod>2026-11-28</lastmod><image:image><image:loc>https://hubcaptureapp.com.br/img/posicao-maos-gravacao-pov.jpg</image:loc></image:image><image:image><image:loc>https://hubcaptureapp.com.br/img/suporte-bone-celular-gravacao.jpg</image:loc></image:image></url>
+<url><loc>https://hubcaptureapp.com.br/ganhar-dinheiro-treinando-ia/</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://hubcaptureapp.com.br/convide-e-ganhe/</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://hubcaptureapp.com.br/o-que-e-hub-capture/</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://hubcaptureapp.com.br/hub-capture-quanto-paga/</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://hubcaptureapp.com.br/hub-capture-e-confiavel/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://hubcaptureapp.com.br/como-usar-hub-capture/</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://hubcaptureapp.com.br/hub-capture-entrar/</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://hubcaptureapp.com.br/hub-capture-apk/</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://hubcaptureapp.com.br/vagas-treinador-de-robo/</loc><lastmod>2026-11-28</lastmod></url>

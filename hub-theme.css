@@ -137,3 +137,12 @@ a.link { color: var(--hub-mint); }
   .hero h1 { font-size: clamp(30px, 8.5vw, 40px) !important; line-height: 1.08; }
   .hero__credit { top: 12px !important; right: 12px !important; }
 }
+
+/* Posição das mãos na gravação (28 nov) */
+.hands { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .hands { grid-template-columns: minmax(0, 1fr); } }
+.hands figure { margin: 0; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--stroke-primary); background: var(--fill-tertiary); }
+.hands img { display: block; width: 100%; height: auto; }
+.hands figcaption { padding: 12px 14px 14px; font: var(--type-small); color: var(--text-secondary); }
+.hands figcaption b { display: block; color: var(--text-primary); font-family: var(--mono); font-weight: 400; margin-bottom: 4px; }
+.tips { margin-top: 16px; }
