@@ -175,5 +175,6 @@
       (function(){var s=document.getElementById('videos');if(!s)return;var done=false;function load(){if(done)return;done=true;var e=document.createElement('script');e.async=true;e.src='https://www.instagram.com/embed.js';e.onload=function(){if(window.instgrm)window.instgrm.Embeds.process();};document.body.appendChild(e);}
       if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting;})){load();o.disconnect();}},{rootMargin:'400px'});o.observe(s);}else{load();}})();
     </script>
+      <script src="/lead.js" defer></script>
   </body>
 </html>

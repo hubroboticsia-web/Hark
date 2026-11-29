@@ -83,7 +83,7 @@
               <button class="x-copy" type="button" data-copy="PYXHUB" aria-label="Copiar o código PYXHUB">Copiar</button>
             </div>
             <p class="mentoria"><strong>Ao se cadastrar com o código PYXHUB você receberá mentoria grátis de como começar e ampliar seus resultados!</strong></p>
-            <button type="button" class="btn" onclick="document.getElementById('lead').showModal()">Cadastre-se e receba ajuda</button>
+            <button type="button" class="btn" onclick="abrirCadastro()">Cadastre-se e receba ajuda</button>
             <a class="btn" href="https://app.hub.xyz/r/PYXHUB" target="_blank" rel="noopener">Cadastrar com PYXHUB</a>
             <a class="btn" href="https://chat.whatsapp.com/ItTSXsDURwzAOPI9NwsW73" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>
             <p class="fineprint">Oportunidade variável, sem ganho garantido.</p>
@@ -447,30 +447,10 @@
         });
       });
     </script>
-    <dialog id="lead" style="max-width:420px;width:92%;border:none;border-radius:16px;padding:24px;font:inherit">
-      <form id="leadForm">
-        <h2 style="margin:0 0 6px">Cadastre-se</h2>
-        <p style="margin:0 0 14px">Deixe seu contato que a gente te ajuda no cadastro do Hub Capture (código PYXHUB).</p>
-        <label style="display:block;margin-bottom:10px">Nome<br><input name="entry.1855623859" required autocomplete="name" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></label>
-        <label style="display:block;margin-bottom:10px">WhatsApp com DDD<br><input name="entry.1082285999" required type="tel" inputmode="tel" pattern="[0-9 ()+-]{10,}" autocomplete="tel" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"></label>
-        <label style="display:block;margin-bottom:14px"><input type="checkbox" name="entry.772255007" value="Sim" required> Autorizo o contato pelo WhatsApp</label>
-        <button class="btn" type="submit">Enviar</button>
-        <button type="button" onclick="this.closest('dialog').close()" style="margin-left:8px;background:none;border:none;text-decoration:underline;cursor:pointer">Fechar</button>
-        <p id="leadMsg" style="margin:12px 0 0"></p>
-      </form>
-    </dialog>
-    <script>
-      document.getElementById('leadForm').addEventListener('submit',function(e){
-        e.preventDefault();var f=e.target,m=document.getElementById('leadMsg');
-        m.textContent='Enviando...';
-        fetch('https://docs.google.com/forms/d/e/1FAIpQLSdUW-ktESczCZYR6oP5p4VPbZijjlrRy8uKGnzSv4JOiO467w/formResponse',{method:'POST',mode:'no-cors',body:new FormData(f)})
-        .then(function(){f.reset();m.textContent='Pronto! Em breve chamamos você no WhatsApp.';})
-        .catch(function(){m.textContent='Não deu certo. Tente de novo ou entre no grupo do WhatsApp.';});
-      });
-    </script>
     <script>
       (function(){var s=document.getElementById('videos');if(!s)return;var done=false;function load(){if(done)return;done=true;var e=document.createElement('script');e.async=true;e.src='https://www.instagram.com/embed.js';e.onload=function(){if(window.instgrm)window.instgrm.Embeds.process();};document.body.appendChild(e);}
       if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting;})){load();o.disconnect();}},{rootMargin:'400px'});o.observe(s);}else{load();}})();
     </script>
+      <script src="/lead.js" defer></script>
   </body>
 </html>
