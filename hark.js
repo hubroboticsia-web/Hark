@@ -24,8 +24,10 @@
     var sections = [].slice.call(doc.querySelectorAll("section[data-nav]"));
     var header = doc.querySelector("header.nav[data-auto]");
     if (header) {
+      var keep = header.querySelector(".lang-switch");
       header.innerHTML = '<nav class="seg" aria-label="Sections">' + each(sections, navLink) + "</nav>" +
         '<button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button>';
+      if (keep) header.appendChild(keep);
     }
     [].slice.call(doc.querySelectorAll(".foot nav[data-auto]")).forEach(function (n) {
       n.innerHTML = '<a href="#top">Top</a>' + each(sections, navLink);
