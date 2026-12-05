@@ -67,6 +67,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-9MC0JS7893');
+  gtag('config', 'AW-18552622879');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="app.hub.xyz"]');
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-18552622879/5rBGCL2xxcUdEJ-eyo5F', 'value': 1.0, 'currency': 'BRL', 'transport_type': 'beacon'});
+  });
 </script>
 </head>
   <body>
