@@ -17,6 +17,14 @@
    '<p id="leadHubMsg" style="margin:8px 0 0"></p></form>';
   function init(){
     document.body.appendChild(d);
+    if(!document.getElementById('igDirectFloat')){
+      var ig=document.createElement('a');ig.id='igDirectFloat';ig.href='https://ig.me/m/laurahub.ia';ig.target='_blank';ig.rel='noopener';
+      ig.setAttribute('aria-label','Direct de Instagram @laurahub.ia');
+      ig.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;font:700 .92rem system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+      ig.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="#fff" stroke="none"/></svg><span>Direct @laurahub.ia</span>';
+      ig.addEventListener('click',function(){try{if(window.fbq)fbq('track','Contact',{content_name:'hubcaptureapp.com.br-instagram'});}catch(x){}});
+      document.body.appendChild(ig);
+    }
     document.getElementById('leadHubClose').onclick=function(){d.close();};
     document.getElementById('leadHubForm').addEventListener('submit',function(e){
       e.preventDefault();var f=e.target;
