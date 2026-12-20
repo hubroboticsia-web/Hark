@@ -18,6 +18,9 @@
 
   function corrigirValores(){
     var pares=[
+      [/Modo Residencial \(Casa\) a partir de R\$\s*15\/h/gi,'Modo Residencial (Casa) até R$ 12,50/h'],
+      [/Modo Profissional \(Trabalho\) até R\$\s*67,50\/h/gi,'Modo Profissional (Trabalho) até R$ 42,50/h'],
+      [/R\$\s*67,50 é o teto da faixa\.?/gi,'O valor varia conforme a tarefa e as horas aprovadas.'],
       [/R\$\s*15\s*(?:a|-|–|—)\s*R?\$?\s*67,50(?:\s*por hora(?: aprovada)?)?/g,'até R$ 12,50/hora aprovada em casa e até R$ 42,50/hora aprovada no trabalho'],
       [/R\$\s*15\s*(?:a|-|–|—)\s*67,50/g,'até R$ 12,50/hora aprovada em casa e até R$ 42,50/hora aprovada no trabalho'],
       [/mais de R\$\s*1\.000\s*(?:\/|por\s*)m[eê]s/gi,'ganhos variáveis, sem valor mensal garantido'],
