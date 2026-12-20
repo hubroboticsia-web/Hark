@@ -15,7 +15,26 @@
    '<p style="margin:10px 0 0;font-size:.85rem;opacity:.75">Ao enviar, você autoriza o contato pelo WhatsApp.</p>'+
    '<button type="button" id="leadHubClose" style="margin-top:8px;background:none;border:none;text-decoration:underline;cursor:pointer;font:inherit">Fechar</button>'+
    '<p id="leadHubMsg" style="margin:8px 0 0"></p></form>';
+
+  function corrigirValores(){
+    var pares=[
+      [/R\$\s*15\s*(?:a|-|–|—)\s*R?\$?\s*67,50(?:\s*por hora(?: aprovada)?)?/g,'até R$ 12,50/hora aprovada em casa e até R$ 42,50/hora aprovada no trabalho'],
+      [/R\$\s*15\s*(?:a|-|–|—)\s*67,50/g,'até R$ 12,50/hora aprovada em casa e até R$ 42,50/hora aprovada no trabalho'],
+      [/mais de R\$\s*1\.000\s*(?:\/|por\s*)m[eê]s/gi,'ganhos variáveis, sem valor mensal garantido'],
+      [/pagamento semanal/gi,'saque via Pix após a aprovação'],
+      [/pag[oa] semanalmente/gi,'saque via Pix após a aprovação'],
+      [/semanalmente,? via Pix/gi,'via Pix após a aprovação']
+    ];
+    function troca(t){pares.forEach(function(x){t=t.replace(x[0],x[1]);});return t;}
+    try{
+      document.title=troca(document.title);
+      document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"]').forEach(function(m){m.setAttribute('content',troca(m.getAttribute('content')||''));});
+      var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+      while(n=w.nextNode()){var v=troca(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}
+    }catch(x){}
+  }
   function init(){
+    corrigirValores();
     document.body.appendChild(d);
     if(!document.getElementById('igDirectFloat')){
       var ig=document.createElement('a');ig.id='igDirectFloat';ig.href='https://ig.me/m/laurahub.ia';ig.target='_blank';ig.rel='noopener';
