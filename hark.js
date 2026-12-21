@@ -175,7 +175,7 @@
       cta.target = "_blank";
       cta.rel = "noopener noreferrer";
       cta.className = "digitalizzia-cta";
-      cta.textContent = "Cadastre-se grátis";
+      cta.textContent = location.pathname.indexOf("/es/") === 0 ? "Regístrate gratis" : "Cadastre-se grátis";
       header.appendChild(cta);
     }
     var footer = document.querySelector("footer") || document.querySelector(".foot");
