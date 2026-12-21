@@ -733,3 +733,6 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 .band img { width: 100%; height: clamp(240px, 40vw, 520px); object-fit: cover; border-radius: var(--r-xl); }
 .band figcaption { font-size: var(--size-caption); color: var(--text-secondary); padding: 10px 4px 0; }
 .is-portrait img { width: auto; max-width: 100%; height: clamp(320px, 48vw, 560px); }
+
+/* menu limpo: nome e PT/ES visiveis */
+header a,header span,.nav a,.nav span{color:#fff!important}header .digitalizzia-pill,.nav .digitalizzia-pill{color:#f5c542!important}header a[href*="app.hub.xyz"],.nav a[href*="app.hub.xyz"]{color:#fff!important}@media(max-width:400px){header a,header span,.nav a,.nav span{white-space:nowrap}}
