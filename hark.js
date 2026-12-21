@@ -190,20 +190,73 @@
   else init();
 })();
 
-/* digitalizzia: links das lojas levam ao cadastro (baixar o app so apos cadastrar) */
+
+/* digitalizzia: botoes das lojas removidos (nao so relinkados) em todas as
+   paginas PT/ES, mantendo o texto do passo; e botao flutuante do Instagram no
+   padrao vagasalvador/rendaturbinada: pilula escura "Fale com a gente" +
+   bolinha em degrade roxo/rosa/laranja com icone do Instagram, canto inferior
+   direito, link ig.me/m/laurahub.ia. */
 (function () {
   "use strict";
-  function rewriteStoreLinks() {
-    document.querySelectorAll('a[href*="apps.apple.com"], a[href*="play.google.com"]').forEach(function (a) {
-      a.href = "https://app.hub.xyz/r/PYXHUB";
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+  var STORE_TEXT = /app store|google play|baixar na|dispon[i\u00ed]vel no|descargar en|disponible en|get it on|download on/i;
+  var STORE_HREF = /play\.google\.com|apps\.apple\.com|itunes\.apple\.com/i;
+
+  function dropEmptyWrappers(el) {
+    var parent = el.parentElement;
+    el.remove();
+    while (parent && parent !== document.body && !parent.textContent.trim() &&
+           !parent.querySelector("a, button, img, svg, input, iframe")) {
+      var next = parent.parentElement;
+      parent.remove();
+      parent = next;
+    }
+  }
+
+  function removeStoreButtons() {
+    [].slice.call(document.querySelectorAll("a, button, [role='button']")).forEach(function (el) {
+      var label = (el.textContent || "") + " " + (el.getAttribute("aria-label") || "") +
+                  " " + (el.getAttribute("title") || "");
+      if (STORE_TEXT.test(label) || STORE_HREF.test(el.getAttribute("href") || "")) dropEmptyWrappers(el);
+    });
+    [].slice.call(document.querySelectorAll("img")).forEach(function (img) {
+      if (STORE_TEXT.test(img.getAttribute("alt") || "")) dropEmptyWrappers(img);
+    });
+    // Selo/div solto cujo texto e so o da loja (ex.: "Baixar na App Store").
+    [].slice.call(document.querySelectorAll("div, span, li")).forEach(function (el) {
+      var text = (el.textContent || "").trim();
+      if (text.length <= 48 && STORE_TEXT.test(text) &&
+          !el.querySelector("h1, h2, h3, h4, p")) dropEmptyWrappers(el);
     });
   }
-  function initStoreLinks() {
-    rewriteStoreLinks();
-    new MutationObserver(rewriteStoreLinks).observe(document.body, { childList: true, subtree: true });
+
+  function instagramButton() {
+    // Remove o botao flutuante anterior, fora do padrao, seja qual for a classe.
+    [].slice.call(document.querySelectorAll("a")).forEach(function (a) {
+      var label = ((a.textContent || "") + " " + (a.getAttribute("aria-label") || "")).trim();
+      if (/ig\.me\/m\/laurahub\.ia/i.test(a.getAttribute("href") || "") ||
+          /fale com a gente|habla con nosotros|direct (no|de) instagram/i.test(label)) a.remove();
+    });
+    if (document.querySelector(".x-ig")) return;
+    var es = /^es\b/i.test(document.documentElement.lang || "") || location.pathname.indexOf("/es/") === 0;
+    var style = document.createElement("style");
+    style.textContent =
+      ".x-ig{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:600 14px/1 Geist,system-ui,sans-serif}" +
+      ".x-ig__dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 10px 28px rgba(214,36,159,.45)}" +
+      ".x-ig__txt{background:rgba(10,10,10,.85);padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.13);white-space:nowrap}" +
+      "@media (max-width:420px){.x-ig__dot{width:48px;height:48px}.x-ig{bottom:calc(84px + env(safe-area-inset-bottom))}.x-ig__txt{display:none}}";
+    document.head.appendChild(style);
+    var a = document.createElement("a");
+    a.className = "x-ig";
+    a.href = "https://ig.me/m/laurahub.ia";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", es ? "Direct de Instagram @laurahub.ia" : "Direct no Instagram @laurahub.ia");
+    a.innerHTML = '<span class="x-ig__txt">' + (es ? "Habla con nosotros" : "Fale com a gente") + "</span>" +
+      '<span class="x-ig__dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="#fff" stroke="none"/></svg></span>';
+    document.body.appendChild(a);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initStoreLinks);
-  else initStoreLinks();
+
+  function init() { removeStoreButtons(); instagramButton(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
