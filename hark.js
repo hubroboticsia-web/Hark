@@ -140,3 +140,52 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+
+/* digitalizzia: header sticky, pill dourada no header/footer e CTA de cadastro */
+(function () {
+  "use strict";
+  function makePill(extraClass) {
+    var a = document.createElement("a");
+    a.href = "https://www.instagram.com/digitalizzia";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "digitalizzia-pill " + extraClass;
+    a.textContent = "built by @digitalizzia";
+    return a;
+  }
+  function init() {
+    if (document.querySelector(".digitalizzia-pill")) return;
+    var style = document.createElement("style");
+    style.id = "digitalizzia-style";
+    style.textContent =
+      "header{position:sticky!important;top:0!important;z-index:999!important;overflow:visible!important}" +
+      ".digitalizzia-pill{display:inline-block;background:linear-gradient(135deg,#f9e08a,#d4af37);color:#3a2a00!important;font:600 11px/1.4 system-ui,-apple-system,sans-serif;padding:3px 10px;border-radius:999px;text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}" +
+      ".digitalizzia-pill:hover{filter:brightness(1.07)}" +
+      ".digitalizzia-pill-header{position:absolute;left:10px;bottom:-12px;z-index:1000}" +
+      ".digitalizzia-footer{text-align:center;padding:16px 12px 20px}" +
+      ".digitalizzia-cta{display:inline-block;flex:0 0 auto;align-self:center;margin-left:8px;background:#16a34a;color:#fff!important;font:700 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px;border-radius:999px;text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 10px rgba(22,163,74,.45)}" +
+      ".digitalizzia-cta:hover{background:#15803d}";
+    document.head.appendChild(style);
+    var header = document.querySelector("header");
+    if (header) {
+      header.appendChild(makePill("digitalizzia-pill-header"));
+      var cta = document.createElement("a");
+      cta.href = "https://app.hub.xyz/r/PYXHUB";
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+      cta.className = "digitalizzia-cta";
+      cta.textContent = "Cadastre-se grátis";
+      header.appendChild(cta);
+    }
+    var footer = document.querySelector("footer") || document.querySelector(".foot");
+    if (footer) {
+      var wrap = document.createElement("div");
+      wrap.className = "digitalizzia-footer";
+      wrap.appendChild(makePill("digitalizzia-pill-footer"));
+      footer.appendChild(wrap);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
