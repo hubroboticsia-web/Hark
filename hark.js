@@ -163,7 +163,7 @@
       ".digitalizzia-pill{display:inline-block;background:linear-gradient(135deg,#f9e08a,#d4af37);color:#3a2a00!important;font:600 11px/1.4 system-ui,-apple-system,sans-serif;padding:3px 10px;border-radius:999px;text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}" +
       ".digitalizzia-pill:hover{filter:brightness(1.07)}" +
       ".digitalizzia-pill-header{position:absolute;left:10px;bottom:-12px;z-index:1000}" +
-      ".digitalizzia-footer{text-align:center;padding:16px 12px 20px}" +
+      ".digitalizzia-footer{flex:1 1 100%;width:100%;box-sizing:border-box;text-align:center;padding:16px 12px 20px}" +
       ".digitalizzia-cta{display:inline-block;flex:0 0 auto;align-self:center;margin-left:8px;background:#16a34a;color:#fff!important;font:700 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px;border-radius:999px;text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 10px rgba(22,163,74,.45)}" +
       ".digitalizzia-cta:hover{background:#15803d}";
     document.head.appendChild(style);
