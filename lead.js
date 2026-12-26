@@ -29,7 +29,7 @@
     document.getElementById('leadHubClose').onclick=function(){d.close();};
     document.getElementById('leadHubForm').addEventListener('submit',function(e){
       e.preventDefault();var f=e.target;
-      try{if(window.gtag)gtag('event','conversion',{'send_to':'AW-18552622879/5rBGCL2xxcUdEJ-eyo5F'});if(window.fbq)fbq('track','Lead',{content_name:'hubcaptureapp.com.br-cadastro'});}catch(x){}
+      try{if(window.gtag)gtag('event','conversion',{'send_to':'AW-18552622879/5rBGCL2xxcUdEJ-eyo5F'});if(window.fbq)fbq('track','Lead',{content_name:'hubcaptureapp.com.br-cadastro'});fbq('track','CompleteRegistration',{content_name:'cadastro-formulario'});}catch(x){}
       try{fetch(FORM,{method:'POST',mode:'no-cors',keepalive:true,body:new FormData(f)});}catch(x){}
       document.getElementById('leadHubMsg').textContent='Pronto! Abrindo o cadastro da Hub...';
       setTimeout(function(){window.location.href=REF;},600);
